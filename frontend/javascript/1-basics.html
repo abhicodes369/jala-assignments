@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Basics</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <h1>JavaScript Basics</h1>
+
+  <h2>Task 1: comments</h2>
+  <p>Open the page source to see the comments.</p>
+  <div class="output" id="comments"></div>
+
+  <h2>Task 2: sort an array in descending order</h2>
+  <button type="button" onclick="sortFruits()">Sort descending</button>
+  <div class="output" id="fruits"></div>
+
+  <h2>Task 3: for/in loop</h2>
+  <div class="output" id="loop"></div>
+
+  <h2>Task 4: access object properties in 2 ways</h2>
+  <div class="output" id="person"></div>
+
+  <h2>Task 5: variable hoisting</h2>
+  <div class="output" id="hoisting"></div>
+
+  <h2>Task 6: strict mode</h2>
+  <div class="output" id="strict"></div>
+
+  <script>
+    function show(id, text) {
+      document.getElementById(id).textContent = text;
+    }
+
+    // Task 1: this is a single line comment
+    /*
+      Task 1: this is a multi-line comment.
+      JavaScript ignores all of these lines.
+    */
+    show("comments", "Comments are not shown on the page.");
+
+    // Task 2
+    const fruits = ["Mango", "Apple", "Orange", "Banana", "Grapes"];
+    show("fruits", fruits.join(", "));
+
+    function sortFruits() {
+      fruits.sort();      // A to Z
+      fruits.reverse();   // Z to A
+      show("fruits", fruits.join(", "));
+    }
+
+    // Task 3: for/in goes through the property names of an object
+    const car = { brand: "Tata", model: "Nexon", year: 2024 };
+    let text = "";
+    for (const key in car) {
+      text += key + ": " + car[key] + "\n";
+    }
+    show("loop", text);
+
+    // Task 4
+    const person = { firstname: "Asha", lastname: "Rao" };
+    show("person",
+      "Dot notation: " + person.firstname + " " + person.lastname + "\n" +
+      "Bracket notation: " + person["firstname"] + " " + person["lastname"]);
+
+    // Task 5: the value is given first and the variable is declared later.
+    // It works because the browser moves "var city" to the top of the function.
+    function hoisting() {
+      city = "Hyderabad";
+      const result = "city = " + city;
+      var city;
+      return result;
+    }
+
+    // With let the variable is also hoisted, but it cannot be used before its declaration.
+    function hoistingWithLet() {
+      try {
+        town = "Warangal";
+        let town;
+      } catch (error) {
+        return error.name + ": " + error.message;
+      }
+    }
+    show("hoisting", "With var: " + hoisting() + "\nWith let: " + hoistingWithLet());
+
+    // Task 6: without strict mode, an undeclared variable silently becomes global.
+    // Strict mode gives an error, so spelling mistakes are found early.
+    function withoutStrict() {
+      total = 10;
+      return "total = " + total + " (a global variable was created)";
+    }
+
+    function withStrict() {
+      "use strict";
+      try {
+        amount = 10;
+      } catch (error) {
+        return error.name + ": " + error.message;
+      }
+    }
+    show("strict", "Without strict mode: " + withoutStrict() + "\nWith strict mode: " + withStrict());
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Non-semantic Elements</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <style>
+    .header, .footer { background: #1f4e79; color: #fff; padding: 12px; }
+    .content { padding: 12px; background: #eef4f9; }
+    .important { color: #b00020; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <!-- div and span do not describe their content, so class names are needed -->
+  <div class="header">My Travel Page</div>
+  <div class="content">
+    <div>Hampi is in <span class="important">Karnataka</span>.</div>
+    <div>It is known for its <span class="important">stone temples</span>.</div>
+  </div>
+  <div class="footer">Page made with div and span only</div>
+</body>
+</html>

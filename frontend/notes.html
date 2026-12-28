@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Things to Know</title>
+  <link rel="stylesheet" href="assets/common.css">
+</head>
+<body>
+  <p><a href="index.html">Back to all pages</a></p>
+  <h1>Things to Know</h1>
+
+  <h2>HTML5</h2>
+  <h3>Difference between HTML, HTML5, CSS and JavaScript</h3>
+  <table>
+    <tr><th>Name</th><th>Purpose</th></tr>
+    <tr><td>HTML</td><td>Gives the structure of a web page</td></tr>
+    <tr><td>HTML5</td><td>The current version of HTML, with semantic tags, new input types, audio, video and canvas</td></tr>
+    <tr><td>CSS</td><td>Controls the look: colours, fonts, spacing and layout</td></tr>
+    <tr><td>JavaScript</td><td>Adds behaviour, such as validation and reacting to clicks</td></tr>
+  </table>
+  <h3>Difference between span and div</h3>
+  <table>
+    <tr><th>div</th><th>span</th></tr>
+    <tr><td>Block element: starts on a new line and takes the full width</td><td>Inline element: stays in the line and takes only the width it needs</td></tr>
+    <tr><td>Used to group sections</td><td>Used to style a part of the text</td></tr>
+  </table>
+  <h3>Difference between target _blank and _self</h3>
+  <p>_blank opens the link in a new tab. _self opens it in the same tab and is the default.</p>
+  <h3>Difference between HTML4 and HTML5 for header, menu, content, article and footer</h3>
+  <table>
+    <tr><th>Part</th><th>HTML4</th><th>HTML5</th></tr>
+    <tr><td>Header</td><td>&lt;div id=&quot;header&quot;&gt;</td><td>&lt;header&gt;</td></tr>
+    <tr><td>Menu</td><td>&lt;div id=&quot;menu&quot;&gt;</td><td>&lt;nav&gt;</td></tr>
+    <tr><td>Content</td><td>&lt;div id=&quot;content&quot;&gt;</td><td>&lt;main&gt; or &lt;section&gt;</td></tr>
+    <tr><td>Article</td><td>&lt;div class=&quot;article&quot;&gt;</td><td>&lt;article&gt;</td></tr>
+    <tr><td>Footer</td><td>&lt;div id=&quot;footer&quot;&gt;</td><td>&lt;footer&gt;</td></tr>
+  </table>
+  <p>HTML5 tags describe their content, which helps screen readers and search engines.</p>
+
+  <h2>CSS</h2>
+  <h3>Importance of HTML DOCTYPE</h3>
+  <p>&lt;!DOCTYPE html&gt; tells the browser to follow the current standards. Without it, the browser uses quirks mode and may show the page like very old browsers did.</p>
+  <h3>Syntax to link an external style sheet</h3>
+  <p>Write this inside the head tag:</p>
+  <pre class="output">&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</pre>
+  <h3>Difference between visibility: hidden and display: none</h3>
+  <p>visibility: hidden hides the element but keeps its space. display: none removes the element and its space from the layout.</p>
+  <h3>Difference between inline and block elements</h3>
+  <table>
+    <tr><th>Block</th><th>Inline</th></tr>
+    <tr><td>Starts on a new line</td><td>Stays in the same line</td></tr>
+    <tr><td>Takes the full width by default</td><td>Takes the width of its content</td></tr>
+    <tr><td>Width and height can be set</td><td>Width and height have no effect, except on elements such as img</td></tr>
+    <tr><td>Examples: div, p, h1</td><td>Examples: span, a, b</td></tr>
+  </table>
+  <h3>What are selectors?</h3>
+  <p>Selectors choose the elements that a style applies to.</p>
+  <table>
+    <tr><th>Selector</th><th>Example</th></tr>
+    <tr><td>Element</td><td>p</td></tr>
+    <tr><td>Class</td><td>.box</td></tr>
+    <tr><td>Id</td><td>#top</td></tr>
+    <tr><td>Group</td><td>h1, h2</td></tr>
+    <tr><td>Descendant</td><td>nav a</td></tr>
+    <tr><td>Attribute</td><td>input[type=&quot;text&quot;]</td></tr>
+    <tr><td>Pseudo class</td><td>a:hover</td></tr>
+    <tr><td>Pseudo element</td><td>p::first-letter</td></tr>
+  </table>
+  <h3>Which property sets the line style of the outline?</h3>
+  <p>outline-style. Example: outline-style: dashed;</p>
+  <h3>Position properties</h3>
+  <table>
+    <tr><th>Value</th><th>Meaning</th></tr>
+    <tr><td>static</td><td>Normal place; this is the default</td></tr>
+    <tr><td>relative</td><td>Moved from its normal place; its original space is kept</td></tr>
+    <tr><td>absolute</td><td>Placed from the nearest positioned parent</td></tr>
+    <tr><td>fixed</td><td>Placed from the browser window; does not scroll</td></tr>
+    <tr><td>sticky</td><td>Scrolls normally, then stops at the given place</td></tr>
+  </table>
+  <h3>What is a box model?</h3>
+  <p>Every element is a box with four parts, from inside to outside: content, padding, border and margin. By default, width sets only the content. With box-sizing: border-box, it includes the padding and border.</p>
+  <h3>Table structure</h3>
+  <p>A table has an optional caption, thead for headings, tbody for data and tfoot for totals. Each row is tr. Heading cells are th and data cells are td. colspan and rowspan join cells.</p>
+  <h3>Cell padding and cell spacing</h3>
+  <p>Cell padding is the space between the content and the border of a cell. Cell spacing is the space between cells. The cellpadding and cellspacing attributes are obsolete, so CSS is used:</p>
+  <pre class="output">td { padding: 10px; }
+table { border-spacing: 5px; }</pre>
+  <h3>What are form attributes?</h3>
+  <table>
+    <tr><th>Attribute</th><th>Use</th></tr>
+    <tr><td>action</td><td>Address that receives the data</td></tr>
+    <tr><td>method</td><td>get shows the data in the address; post sends it in the request body</td></tr>
+    <tr><td>target</td><td>Where the response opens</td></tr>
+    <tr><td>enctype</td><td>Format of the data; multipart/form-data is needed for file upload</td></tr>
+    <tr><td>autocomplete</td><td>Turns browser suggestions on or off</td></tr>
+    <tr><td>novalidate</td><td>Turns off the browser validation</td></tr>
+  </table>
+
+  <h2>JavaScript</h2>
+  <h3>How JavaScript differs from Java</h3>
+  <table>
+    <tr><th>JavaScript</th><th>Java</th></tr>
+    <tr><td>Types are checked while running</td><td>Types are checked when compiling</td></tr>
+    <tr><td>Runs in the browser and in Node.js</td><td>Runs on the Java Virtual Machine</td></tr>
+    <tr><td>Objects are based on prototypes</td><td>Objects are based on classes</td></tr>
+    <tr><td>Mainly used for web pages and servers</td><td>Mainly used for servers, Android and business applications</td></tr>
+  </table>
+  <h3>Keywords and existing functions</h3>
+  <ul>
+    <li>Keywords: var, let, const, if, else, for, while, switch, break, return, function, class, new, this, try, catch, typeof</li>
+    <li>Global functions: parseInt(), parseFloat(), isNaN(), encodeURIComponent()</li>
+    <li>Browser functions: alert(), setTimeout(), setInterval(), fetch()</li>
+    <li>Methods: push(), sort(), map(), toUpperCase(), split(), JSON.parse()</li>
+  </ul>
+  <h3>Debugging in JavaScript</h3>
+  <p>Debugging means finding and fixing errors. Press F12 to open the developer tools. The Console tab shows errors and console.log() output. In the Sources tab, a breakpoint stops the code at a line so that the values can be checked. The debugger; statement does the same from the code.</p>
+  <h3>What are cookies?</h3>
+  <p>Cookies are small pieces of text that a website saves in the browser. The browser sends them back with each request to that site. They are used for login sessions and preferences. Each cookie can hold about 4 KB.</p>
+
+  <h2>AngularJS</h2>
+  <h3>Benefits of AngularJS</h3>
+  <ul>
+    <li>Two-way data binding keeps the page and the data the same</li>
+    <li>Directives add reusable behaviour to HTML</li>
+    <li>Dependency injection makes services easy to use and test</li>
+    <li>MVC structure separates data, page and logic</li>
+    <li>Routing makes single page applications</li>
+  </ul>
+  <p>Support for AngularJS ended in January 2022. New projects use Angular or another current framework.</p>
+  <h3>Filters and API</h3>
+  <p>A filter changes how a value is displayed without changing the value, such as {{ name | uppercase }}. The AngularJS API is a set of global functions, such as angular.copy(), angular.isString() and angular.forEach().</p>
+  <h3>Concept of JSON</h3>
+  <p>JSON (JavaScript Object Notation) is a text format for exchanging data. Names and text are written in double quotes. JSON.parse() changes text to an object and JSON.stringify() changes an object to text.</p>
+  <h3>What is MySQL?</h3>
+  <p>MySQL is an open source relational database. Data is kept in tables and read with SQL.</p>
+  <h3>What is an event?</h3>
+  <p>An event is something that happens on the page, such as a click, a key press or a page load. JavaScript can run a function when it happens.</p>
+  <h3>Animations and routing</h3>
+  <p>The ngAnimate module adds CSS classes when elements are shown, hidden, added or removed, so CSS can animate them. The ngRoute module shows a different view for each address without reloading the page. $routeProvider sets the addresses, and otherwise() handles all the others.</p>
+</body>
+</html>

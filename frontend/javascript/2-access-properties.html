@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Access and Properties</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <h1>JavaScript Access and Properties</h1>
+
+  <h2>Task 1: this keyword</h2>
+  <!-- Here "this" is the button that was clicked -->
+  <button type="button" id="hide" onclick="this.style.display = 'none'">Click me and I will disappear</button>
+
+  <h2>Task 2: call() and apply()</h2>
+  <div class="output" id="callApply"></div>
+
+  <h2>Task 3: counter</h2>
+  <button type="button" id="count">Count</button>
+  <div class="output" id="countValue">0</div>
+
+  <h2>Task 4: counter with getter and setter</h2>
+  <button type="button" id="up">Increase</button>
+  <button type="button" id="down">Decrease</button>
+  <button type="button" id="reset">Reset</button>
+  <div class="output" id="accessorValue">0</div>
+
+  <h2>Task 5: add properties with prototype</h2>
+  <div class="output" id="prototype"></div>
+
+  <script>
+    function show(id, text) {
+      document.getElementById(id).textContent = text;
+    }
+
+    // Task 2: both set the value of "this".
+    // call() takes the arguments one by one; apply() takes them in an array.
+    function introduce(city, job) {
+      return this.name + " is a " + job + " from " + city;
+    }
+    const asha = { name: "Asha" };
+    const ravi = { name: "Ravi" };
+    show("callApply",
+      "call(): " + introduce.call(asha, "Hyderabad", "developer") + "\n" +
+      "apply(): " + introduce.apply(ravi, ["Pune", "tester"]));
+
+    // Task 3
+    let value = 0;
+    document.getElementById("count").addEventListener("click", function () {
+      value++;
+      show("countValue", value);
+    });
+
+    // Task 4: the setter does not allow a value below 0
+    const counter = {
+      _count: 0,
+      get count() {
+        return this._count;
+      },
+      set count(newValue) {
+        if (newValue >= 0) {
+          this._count = newValue;
+        }
+      }
+    };
+
+    function changeCount(newValue) {
+      counter.count = newValue;                // calls the setter
+      show("accessorValue", counter.count);    // calls the getter
+    }
+    document.getElementById("up").addEventListener("click", () => changeCount(counter.count + 1));
+    document.getElementById("down").addEventListener("click", () => changeCount(counter.count - 1));
+    document.getElementById("reset").addEventListener("click", () => changeCount(0));
+
+    // Task 5
+    function Student(name, course) {
+      this.name = name;
+      this.course = course;
+    }
+    const student1 = new Student("Asha", "Java");
+    const student2 = new Student("Ravi", "Python");
+
+    // Added later, but available to both objects
+    Student.prototype.college = "JALA Academy";
+    Student.prototype.details = function () {
+      return this.name + " learns " + this.course + " at " + this.college;
+    };
+    show("prototype", student1.details() + "\n" + student2.details());
+  </script>
+</body>
+</html>

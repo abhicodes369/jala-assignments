@@ -1,0 +1,6 @@
+[
+  { "id": 1, "name": "Ravi", "city": "Pune", "marks": 78 },
+  { "id": 2, "name": "Asha", "city": "Hyderabad", "marks": 91 },
+  { "id": 3, "name": "John", "city": "Chennai", "marks": 66 },
+  { "id": 4, "name": "Meena", "city": "Delhi", "marks": 84 }
+]

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AngularJS Filters</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <script src="lib/angular.min.js"></script>
+</head>
+<body ng-app="filterApp" ng-controller="FilterController">
+  <h1>AngularJS Filters</h1>
+  <h2>Task 1: filters</h2>
+  <table>
+    <tr><th>Filter</th><th>Input</th><th>Output</th></tr>
+    <tr><td>uppercase</td><td>{{ name }}</td><td id="upper">{{ name | uppercase }}</td></tr>
+    <tr><td>lowercase</td><td>{{ name }}</td><td>{{ name | lowercase }}</td></tr>
+    <tr><td>number</td><td>{{ amount }}</td><td>{{ amount | number: 2 }}</td></tr>
+    <tr><td>currency</td><td>{{ amount }}</td><td>{{ amount | currency: "₹" }}</td></tr>
+    <tr><td>date</td><td>today</td><td>{{ today | date: "dd-MM-yyyy hh:mm a" }}</td></tr>
+    <tr><td>orderBy</td><td>{{ cities.join(", ") }}</td><td>{{ (cities | orderBy).join(", ") }}</td></tr>
+    <tr><td>limitTo</td><td>{{ cities.join(", ") }}</td><td>{{ (cities | limitTo: 2).join(", ") }}</td></tr>
+    <tr><td>json</td><td>object</td><td>{{ student | json }}</td></tr>
+    <tr><td>reverse (custom)</td><td>{{ name }}</td><td id="reverse">{{ name | reverse }}</td></tr>
+  </table>
+
+  <h2>Search with a filter</h2>
+  <label for="search">City:</label> <input type="text" id="search" ng-model="search">
+  <ul><li ng-repeat="city in cities | filter: search">{{ city }}</li></ul>
+
+  <script>
+    var app = angular.module("filterApp", []);
+
+    app.controller("FilterController", function ($scope) {
+      $scope.name = "Asha Rao";
+      $scope.amount = 12345.678;
+      $scope.today = new Date();
+      $scope.cities = ["Pune", "Delhi", "Hyderabad", "Chennai"];
+      $scope.student = { name: "Asha", age: 22 };
+    });
+
+    // Custom filter: reverses the text
+    app.filter("reverse", function () {
+      return function (text) {
+        return (text || "").split("").reverse().join("");
+      };
+    });
+  </script>
+</body>
+</html>

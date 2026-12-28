@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AngularJS API</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <!-- angular.lowercase() and angular.uppercase() were removed in AngularJS 1.7, so this page uses 1.6.10 -->
+  <script src="lib/angular-1.6.10.min.js"></script>
+</head>
+<body ng-app="apiApp" ng-controller="ApiController">
+  <h1>AngularJS API</h1>
+  <h2>Task 4: global functions</h2>
+  <label for="text">Text:</label> <input type="text" id="text" ng-model="text">
+  <table style="margin-top: 12px">
+    <tr><th>Function</th><th>Result</th></tr>
+    <tr><td>angular.lowercase()</td><td id="lower">{{ lower(text) }}</td></tr>
+    <tr><td>angular.uppercase()</td><td id="upper">{{ upper(text) }}</td></tr>
+    <tr><td>angular.isString()</td><td>{{ isString(text) }}</td></tr>
+    <tr><td>angular.isNumber()</td><td>{{ isNumber(text) }}</td></tr>
+  </table>
+  <p>AngularJS version on this page: {{ version }}</p>
+
+  <script>
+    angular.module("apiApp", []).controller("ApiController", function ($scope) {
+      $scope.text = "Hello World";
+      $scope.lower = angular.lowercase;
+      $scope.upper = angular.uppercase;
+      $scope.isString = angular.isString;
+      $scope.isNumber = angular.isNumber;
+      $scope.version = angular.version.full;
+    });
+  </script>
+</body>
+</html>

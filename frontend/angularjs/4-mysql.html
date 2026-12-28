@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AngularJS with MySQL</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <script src="lib/angular.min.js"></script>
+</head>
+<body ng-app="mysqlApp" ng-controller="MysqlController">
+  <h1>AngularJS with MySQL</h1>
+  <h2>Task 1: data from a MySQL table</h2>
+  <p>AngularJS runs in the browser and cannot connect to MySQL directly. It calls /api/students, and server.js reads the table.</p>
+  <button type="button" id="load" ng-click="load()">Load students</button>
+  <p class="error" id="error" ng-if="error">{{ error }}</p>
+  <table id="students" ng-if="students" style="margin-top: 12px">
+    <tr><th>Id</th><th>Name</th><th>City</th><th>Marks</th></tr>
+    <tr ng-repeat="student in students">
+      <td>{{ student.id }}</td><td>{{ student.name }}</td><td>{{ student.city }}</td><td>{{ student.marks }}</td>
+    </tr>
+  </table>
+
+  <script>
+    angular.module("mysqlApp", []).controller("MysqlController", function ($scope, $http) {
+      $scope.load = function () {
+        $scope.error = "";
+        $scope.students = null;
+        $http.get("/api/students").then(
+          function (response) { $scope.students = response.data; },
+          function (response) {
+            $scope.error = (response.data && response.data.error) || "The local server is not running.";
+          }
+        );
+      };
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML Basics</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <style>
+    /* Task 4: pseudo classes */
+    a:link { color: #0b5cad; }
+    a:visited { color: #6a3d9a; }
+    a:hover { background: #fff2b3; }
+    a:active { color: #b00020; }
+    li:nth-child(odd) { font-weight: bold; }
+    input:focus { outline: 3px solid #f2b872; }
+
+    /* Task 4: pseudo elements */
+    .intro::first-letter { font-size: 2.4em; color: #1f4e79; }
+    .intro::first-line { font-weight: bold; }
+    blockquote::before { content: "\201C"; font-size: 1.6em; }
+    blockquote::after { content: "\201D"; font-size: 1.6em; }
+    ::selection { background: #ffd97a; }
+
+    .box { background: #eef4f9; padding: 12px; }
+    .highlight { background: #fff2b3; }
+  </style>
+</head>
+<body>
+  <h1 id="top">HTML Basics</h1>
+
+  <!-- Task 3: links that move to a section of this page -->
+  <p>
+    Go to: <a href="#text">Text</a> |
+    <a href="#lists">List</a> |
+    <a href="#picture">Image</a> |
+    <a href="#groups">Div and span</a>
+  </p>
+  <hr>
+
+  <h2 id="text">Text</h2>
+  <p class="intro">HTML gives a web page its structure. Each tag tells the browser what a piece of content is, such as a heading, a paragraph or a list.</p>
+  <p>This is <i>italic</i> text and this is <b>bold</b> text.</p>
+  <p>This is an anchor: <a href="https://www.w3.org/" target="_blank" rel="noopener">W3C website</a></p>
+  <blockquote>This is a block quote. It is used for text quoted from another source.</blockquote>
+  <label for="name">Your name:</label>
+  <input type="text" id="name">
+  <hr>
+
+  <h2 id="lists">Unordered list</h2>
+  <ul>
+    <li>HTML - structure</li>
+    <li>CSS - style</li>
+    <li>JavaScript - behaviour</li>
+  </ul>
+  <hr>
+
+  <h2 id="picture">Image</h2>
+  <img src="../assets/mountains.svg" alt="Snowy mountains behind green hills" width="480">
+  <hr>
+
+  <h2 id="groups">Div and span</h2>
+  <div class="box">
+    This is a div. It takes the full width.
+    <span class="highlight">This is a span.</span>
+    It takes only the space it needs.
+  </div>
+  <p><a href="#top">Back to top</a></p>
+</body>
+</html>

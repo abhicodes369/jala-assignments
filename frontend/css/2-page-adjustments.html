@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Page Adjustments</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <style>
+    /* Task 3: smooth scrolling */
+    html { scroll-behavior: smooth; }
+
+    /* Task 1: black table border; hovering on the table changes the page colour */
+    #marks, #marks th, #marks td { border: 2px solid black; }
+    html, body { transition: background-color 0.3s; }
+    html:has(#marks:hover) { background-color: #ffe9c7; }
+
+    /* Task 2: visibility */
+    .v { display: inline-block; padding: 10px; background: #cfe8f3; }
+    .visible { visibility: visible; }
+    .hidden { visibility: hidden; }
+    .collapse { visibility: collapse; }
+
+    /* Task 2: display */
+    .demo { border: 1px dashed #777; padding: 8px; margin: 8px 0; }
+    .demo b { background: #ffe1b8; padding: 4px; }
+    .d-none b { display: none; }
+    .d-inline b { display: inline; }
+    .d-block b { display: block; }
+    .d-contents b { display: contents; }
+    .d-list b { display: list-item; margin-left: 24px; }
+
+    /* Task 4: padding is inside the border, margin is outside */
+    .outer { background: #eee; border: 1px solid #777; display: flow-root; }
+    .space { background: #cfe8f3; border: 3px solid #1f4e79; }
+    .padding { padding: 10px 20px 30px 40px; }
+    .margin { margin: 10px 20px 30px 40px; }
+    .both { padding: 20px; margin: 20px; }
+
+    /* Task 5: several backgrounds; the first one is on top */
+    .multi {
+      height: 300px;
+      background-image: url("../assets/leaf.svg"), url("../assets/leaf.svg"), url("../assets/sea.svg");
+      background-position: left 10px top 10px, right 10px bottom 10px, center;
+      background-size: 60px 60px, 110px 110px, cover;
+      background-repeat: no-repeat;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="top">CSS Page Adjustments</h1>
+  <p><a href="#bottom">Click to go to bottom of page</a></p>
+
+  <h2>Task 1: table border and hover</h2>
+  <p>Move the mouse over the table. The page colour changes.</p>
+  <table id="marks">
+    <tr><th>Name</th><th>Marks</th></tr>
+    <tr><td>Asha</td><td>85</td></tr>
+    <tr><td>Ravi</td><td>78</td></tr>
+  </table>
+
+  <h2>Task 2: visibility</h2>
+  <p>Hidden keeps its empty space between the two visible boxes:</p>
+  <span class="v visible">visible</span>
+  <span class="v hidden">hidden</span>
+  <span class="v visible">visible</span>
+  <p>Collapse removes a table row. Row 2 of this table is collapsed:</p>
+  <table>
+    <tr><td>Row 1</td></tr>
+    <tr class="collapse"><td>Row 2</td></tr>
+    <tr><td>Row 3</td></tr>
+  </table>
+
+  <h2>Task 2: display</h2>
+  <div class="demo d-none">none: <b>first</b> <b>second</b> (the words are removed)</div>
+  <div class="demo d-inline">inline: <b>first</b> <b>second</b></div>
+  <div class="demo d-block">block: <b>first</b> <b>second</b></div>
+  <div class="demo d-contents">contents: <b>first</b> <b>second</b> (the box and its background are gone)</div>
+  <div class="demo d-list">list-item: <b>first</b> <b>second</b></div>
+
+  <h2>Task 4: padding and margin</h2>
+  <p>Blue is the element and grey is the space outside it.</p>
+  <div class="outer"><div class="space padding">Padding 10px 20px 30px 40px: space inside the border</div></div><br>
+  <div class="outer"><div class="space margin">Margin 10px 20px 30px 40px: space outside the border</div></div><br>
+  <div class="outer"><div class="space both">Padding 20px and margin 20px</div></div>
+
+  <h2>Task 5: multiple background images</h2>
+  <div class="multi" role="img" aria-label="Sea at sunset with a leaf in two corners"></div>
+
+  <p id="bottom"><a href="#top">Click to go to top of page</a></p>
+</body>
+</html>

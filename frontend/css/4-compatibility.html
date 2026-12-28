@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Compatibility</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <style>
+    /* Task 1: table layout */
+    .layout { width: 100%; margin-bottom: 20px; }
+    .layout td { overflow-wrap: anywhere; }
+    .fixed { table-layout: fixed; }
+    .auto { table-layout: auto; } /* "none" is not a valid value; auto is the default */
+
+    /* Task 2: list styles */
+    .lists { display: flex; flex-wrap: wrap; gap: 24px; }
+    .disc { list-style-type: disc; }
+    .circle { list-style-type: circle; }
+    .square { list-style-type: square; }
+    .roman { list-style-type: upper-roman; }
+    .alpha { list-style-type: lower-alpha; }
+    .none { list-style-type: none; }
+
+    /* Task 3: grids */
+    .grid { display: grid; gap: 8px; margin-bottom: 20px; }
+    .grid div { background: #cfe8f3; padding: 14px; }
+    .equal { grid-template-columns: 1fr 1fr 1fr; }
+    .mixed { grid-template-columns: 100px 2fr 1fr; }
+    .auto-fit { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+    .areas { grid-template-areas: "head head" "menu main" "foot foot"; grid-template-columns: 1fr 3fr; }
+    .head { grid-area: head; } .menu { grid-area: menu; } .main { grid-area: main; } .foot { grid-area: foot; }
+    .inline { display: inline-grid; grid-template-columns: auto auto; }
+
+    /* Task 4: hero image */
+    .hero {
+      height: 340px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff;
+      background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("../assets/sea.svg") center / cover;
+    }
+    .hero h3 { font-size: 36px; margin: 0; }
+    .hero a { background: #fff; color: #1f4e79; padding: 10px 20px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>CSS Compatibility</h1>
+
+  <h2>Task 1: table-layout</h2>
+  <p>fixed: all columns have the same width</p>
+  <table class="layout fixed">
+    <tr><th>Id</th><th>Name</th><th>Address</th></tr>
+    <tr><td>1</td><td>Asha</td><td>Flat 12, Lake View Apartments, Banjara Hills Road, Hyderabad, Telangana</td></tr>
+  </table>
+  <p>auto: the width depends on the content</p>
+  <table class="layout auto">
+    <tr><th>Id</th><th>Name</th><th>Address</th></tr>
+    <tr><td>1</td><td>Asha</td><td>Flat 12, Lake View Apartments, Banjara Hills Road, Hyderabad, Telangana</td></tr>
+  </table>
+
+  <h2>Task 2: list-style-type</h2>
+  <div class="lists">
+    <ul class="disc"><li>disc</li><li>disc</li></ul>
+    <ul class="circle"><li>circle</li><li>circle</li></ul>
+    <ul class="square"><li>square</li><li>square</li></ul>
+    <ol class="roman"><li>upper-roman</li><li>upper-roman</li></ol>
+    <ol class="alpha"><li>lower-alpha</li><li>lower-alpha</li></ol>
+    <ul class="none"><li>none</li><li>none</li></ul>
+  </div>
+
+  <h2>Task 3: grids</h2>
+  <p>Equal columns</p>
+  <div class="grid equal"><div>1</div><div>2</div><div>3</div></div>
+  <p>Columns of 100px, 2fr and 1fr</p>
+  <div class="grid mixed"><div>100px</div><div>2fr</div><div>1fr</div></div>
+  <p>Auto-fit: the number of columns depends on the screen width</p>
+  <div class="grid auto-fit"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div>
+  <p>Named areas</p>
+  <div class="grid areas"><div class="head">Header</div><div class="menu">Menu</div><div class="main">Main</div><div class="foot">Footer</div></div>
+  <p>Inline grid: only as wide as its content</p>
+  <div class="grid inline"><div>1</div><div>2</div><div>3</div><div>4</div></div>
+
+  <h2>Task 4: hero image</h2>
+  <div class="hero">
+    <h3>Explore the sea</h3>
+    <p>Boat rides every evening</p>
+    <a href="4-viewport.html">See the responsive page</a>
+  </div>
+</body>
+</html>

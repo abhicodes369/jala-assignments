@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Background Colour and Image</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <style>
+    /* Task 1: this is a single line comment */
+
+    /*
+      Task 1: this is a
+      multi-line comment
+    */
+    body {
+      background-color: #cfe8f3;                      /* seen while the image loads */
+      background-image: url("../assets/mountains.svg");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;                         /* size of the image */
+      background-attachment: fixed;                   /* image does not scroll */
+      max-width: none;
+      min-height: 200vh;                              /* long page, to test scrolling */
+    }
+    .card { background: rgba(255, 255, 255, 0.9); max-width: 520px; margin: 40px auto; padding: 20px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Background colour and image</h1>
+    <p>Scroll the page. This card moves but the picture stays in place.</p>
+  </div>
+  <div class="card" style="margin-top: 80vh">
+    <p>The picture is still in the same place.</p>
+  </div>
+</body>
+</html>

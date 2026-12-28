@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AngularJS Routing</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <script src="lib/angular.min.js"></script>
+  <script src="lib/angular-route.min.js"></script>
+  <style>nav a { margin-right: 16px; }</style>
+</head>
+<body ng-app="routeApp">
+  <h1>AngularJS Routing</h1>
+  <h2>Task 4: ngRoute</h2>
+  <p>The address changes after #! and only the box below is replaced. The page does not reload.</p>
+  <nav>
+    <a href="#!/home">Home</a>
+    <a href="#!/courses">Courses</a>
+    <a href="#!/student/Asha">Student</a>
+    <a href="#!/wrong-address">Wrong address</a>
+  </nav>
+  <div class="output" id="view" ng-view></div>
+
+  <script>
+    var app = angular.module("routeApp", ["ngRoute"]);
+
+    app.config(function ($routeProvider) {
+      $routeProvider
+        .when("/home", { templateUrl: "views/home.html" })
+        .when("/courses", { templateUrl: "views/courses.html", controller: "CoursesController" })
+        .when("/student/:name", { template: "<h3>Student</h3><p>Name from the address: {{ name }}</p>", controller: "StudentController" })
+        .otherwise({ redirectTo: "/home" });   // any other address goes to Home
+    });
+
+    app.controller("CoursesController", function ($scope) {
+      $scope.courses = ["HTML5", "CSS", "JavaScript", "AngularJS"];
+    });
+    app.controller("StudentController", function ($scope, $routeParams) {
+      $scope.name = $routeParams.name;
+    });
+  </script>
+</body>
+</html>

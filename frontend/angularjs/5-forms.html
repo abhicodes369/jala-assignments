@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AngularJS Forms and Animation</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <script src="lib/angular.min.js"></script>
+  <script src="lib/angular-animate.min.js"></script>
+  <style>
+    form p { margin: 12px 0; }
+    input.ng-invalid.ng-touched, select.ng-invalid.ng-touched { border: 2px solid #b00020; }
+
+    /* Task 3: ngAnimate adds these classes when ng-show or ng-hide changes */
+    .panel { background: #cfe8f3; padding: 20px; margin: 12px 0; }
+    .panel.ng-hide-add, .panel.ng-hide-remove { transition: opacity 0.6s, transform 0.6s; }
+    .panel.ng-hide { opacity: 0; transform: translateX(-40px); }
+  </style>
+</head>
+<body ng-app="formApp" ng-controller="FormController">
+  <h1>AngularJS Forms and Animation</h1>
+
+  <h2>Tasks 1 and 2: form elements and validation</h2>
+  <form name="studentForm" ng-submit="save()" novalidate>
+    <p>
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" ng-model="student.name" required>
+      <span class="error" id="nameError" ng-show="(studentForm.name.$touched || studentForm.$submitted) && studentForm.name.$error.required">Name is required</span>
+    </p>
+    <p>
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" ng-model="student.email" required>
+      <span class="error" ng-show="(studentForm.email.$touched || studentForm.$submitted) && studentForm.email.$error.required">Email is required</span>
+      <span class="error" id="emailError" ng-show="studentForm.email.$touched && studentForm.email.$error.email">Email is not valid</span>
+    </p>
+    <p>
+      <label for="mobile">Mobile:</label>
+      <input type="text" id="mobile" name="mobile" ng-model="student.mobile" required mobile-number>
+      <span class="error" ng-show="studentForm.$submitted && studentForm.mobile.$error.required">Mobile is required</span>
+      <span class="error" id="mobileError" ng-show="(studentForm.mobile.$touched || studentForm.$submitted) && studentForm.mobile.$error.mobileNumber">Mobile must have 10 digits (custom validation)</span>
+    </p>
+    <p>
+      <label for="courseSelect">Course:</label>
+      <select id="courseSelect" name="course" ng-model="student.course" ng-options="course for course in courses" required>
+        <option value="">Select</option>
+      </select>
+      <span class="error" ng-show="(studentForm.course.$touched || studentForm.$submitted) && studentForm.course.$error.required">Course is required</span>
+    </p>
+    <p>
+      Gender:
+      <label><input type="radio" name="gender" ng-model="student.gender" value="Male"> Male</label>
+      <label><input type="radio" name="gender" ng-model="student.gender" value="Female"> Female</label>
+    </p>
+    <p><label><input type="checkbox" id="fresher" ng-model="student.fresher"> Fresher</label></p>
+    <button type="submit" id="save">Save</button>
+  </form>
+  <div class="output" id="saved" ng-show="saved">Saved: {{ saved | json }}</div>
+
+  <h2>Task 3: animation</h2>
+  <button type="button" id="animate" ng-click="visible = !visible">Show or hide</button>
+  <div class="panel" id="showPanel" ng-show="visible">This box uses ng-show</div>
+  <div class="panel" id="hidePanel" ng-hide="visible">This box uses ng-hide</div>
+
+  <script>
+    var app = angular.module("formApp", ["ngAnimate"]);
+
+    // Custom validation: exactly 10 digits
+    app.directive("mobileNumber", function () {
+      return {
+        require: "ngModel",
+        link: function (scope, element, attributes, ngModel) {
+          ngModel.$validators.mobileNumber = function (value) {
+            return ngModel.$isEmpty(value) || /^[0-9]{10}$/.test(value);
+          };
+        }
+      };
+    });
+
+    app.controller("FormController", function ($scope) {
+      $scope.courses = ["Java", "Python", "AngularJS"];
+      $scope.student = { fresher: false };
+      $scope.visible = true;
+
+      $scope.save = function () {
+        $scope.saved = $scope.studentForm.$valid ? angular.copy($scope.student) : null;
+      };
+    });
+  </script>
+</body>
+</html>

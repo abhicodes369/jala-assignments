@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Effects</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <style>
+    /* Task 1: shadows and cursor */
+    .shadow { width: 260px; display: block; box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4); transition: box-shadow 0.3s, transform 0.3s; cursor: pointer; }
+    .shadow:hover { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6); transform: translateY(-4px); }
+    .text-shadow { font-size: 28px; text-shadow: 2px 2px 4px #888; }
+
+    /* Task 2: animation */
+    @keyframes slide {
+      from { transform: translateX(0); background: #1f4e79; }
+      to   { transform: translateX(200px); background: #d98200; }
+    }
+    .animated {
+      width: 80px; height: 80px;
+      animation-name: slide;
+      animation-duration: 3s;
+      animation-iteration-count: 4;
+      animation-delay: 1s;
+      animation-direction: alternate;
+      animation-fill-mode: backwards;
+      background: #1f4e79;
+    }
+
+    /* Task 2: pagination */
+    .pages { display: flex; margin: 12px 0; }
+    .pages a { padding: 8px 14px; border: 1px solid #9aa9b8; color: #1f4e79; text-decoration: none; }
+    .pages a:hover { background: #cfe8f3; }
+    .pages a.active { background: #1f4e79; color: #fff; }
+    .no-space a + a { border-left: 0; }
+    .with-space { gap: 8px; }
+
+    /* Task 3: positions */
+    .area { position: relative; height: 170px; border: 2px solid #777; margin: 12px 0; }
+    .pos { background: #ffe1b8; padding: 8px; border: 1px solid #d98200; width: max-content; }
+    .static { position: static; }
+    .relative { position: relative; left: 40px; top: 10px; }
+    .absolute { position: absolute; right: 10px; bottom: 10px; }
+    .fixed { position: fixed; right: 12px; bottom: 12px; z-index: 10; }
+    .sticky-area { height: 160px; overflow-y: scroll; border: 2px solid #777; }
+    .sticky { position: sticky; top: 0; }
+
+    /* Task 4: overflow */
+    .scroll { width: 280px; height: 110px; overflow: scroll; border: 1px solid #777; padding: 8px; }
+
+    /* Task 5: opacity */
+    .fade { width: 220px; opacity: 0.4; transition: opacity 0.3s; }
+    .fade:hover { opacity: 1; }
+  </style>
+</head>
+<body>
+  <h1>CSS Effects</h1>
+
+  <h2>Task 1: shadow and hover</h2>
+  <img class="shadow" src="../assets/mountains.svg" alt="Snowy mountains">
+  <p class="text-shadow">Text with a shadow</p>
+
+  <h2>Task 2: animation</h2>
+  <p>The box starts after 1 second, takes 3 seconds and runs 4 times.</p>
+  <div class="animated"></div>
+
+  <h2>Task 2: pagination</h2>
+  <p>Without spaces:</p>
+  <nav class="pages no-space" aria-label="Pages without spaces"><a href="#p">1</a><a href="#p" class="active">2</a><a href="#p">3</a><a href="#p">4</a></nav>
+  <p>With spaces:</p>
+  <nav class="pages with-space" aria-label="Pages with spaces"><a href="#p">1</a><a href="#p" class="active">2</a><a href="#p">3</a><a href="#p">4</a></nav>
+
+  <h2>Task 3: position</h2>
+  <div class="area">
+    <div class="pos static">static: normal place</div>
+    <div class="pos relative">relative: moved 40px from its normal place</div>
+    <div class="pos absolute">absolute: placed from the corner of the parent</div>
+  </div>
+  <div class="pos fixed">fixed: stays on the screen</div>
+  <div class="sticky-area" tabindex="0" role="region" aria-label="Sticky example">
+    <p>Scroll inside this box.</p>
+    <div class="pos sticky">sticky: stops at the top</div>
+    <p>Line 1</p><p>Line 2</p><p>Line 3</p><p>Line 4</p><p>Line 5</p><p>Line 6</p>
+  </div>
+
+  <h2>Task 4: overflow</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Overflow example">This text is longer than its box. The overflow property is set to scroll, so the extra text does not come out of the box. Use the scroll bar to read the rest of the text. This is useful for long terms and conditions, chat messages and code samples.</div>
+
+  <h2>Task 5: opacity</h2>
+  <p>Opacity is 0.4. It becomes 1 on hover.</p>
+  <img class="fade" src="../assets/sea.svg" alt="Boat at sunset">
+</body>
+</html>

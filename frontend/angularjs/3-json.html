@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AngularJS JSON</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <script src="lib/angular.min.js"></script>
+  <style>
+    .odd { background: #eef4f9; }
+    .even { background: #fff7e6; }
+    th button { background: none; border: 0; font-weight: bold; cursor: pointer; padding: 0; }
+  </style>
+</head>
+<body ng-app="jsonApp" ng-controller="JsonController">
+  <h1>AngularJS JSON</h1>
+
+  <h2>Task 1: table from a JSON file</h2>
+  <p>Click a heading to sort. Click it again to reverse the order.</p>
+  <p class="error" ng-if="error">{{ error }}</p>
+  <table id="students">
+    <tr>
+      <th>$index + 1</th>
+      <th ng-repeat="column in ['name', 'city', 'marks']"><button type="button" ng-click="sortBy(column)">{{ column }}</button></th>
+      <th>Row</th>
+    </tr>
+    <tr ng-repeat="student in students | orderBy: sortColumn : descending" ng-class="{ odd: $odd, even: $even }">
+      <td>{{ $index + 1 }}</td>
+      <td>{{ student.name }}</td>
+      <td>{{ student.city }}</td>
+      <td>{{ student.marks }}</td>
+      <td><span ng-if="$odd">$odd</span><span ng-if="$even">$even</span></td>
+    </tr>
+  </table>
+  <p>$index starts from 0, so the first row is $even.</p>
+
+  <h2>Task 2: ng-options and ng-repeat</h2>
+  <p>
+    <label for="options">ng-options:</label>
+    <select id="options" ng-model="picked.fromOptions" ng-options="student.name for student in students">
+      <option value="">Select</option>
+    </select>
+    Selected value: <code id="fromOptions">{{ picked.fromOptions | json: 0 }}</code>
+  </p>
+  <p>
+    <label for="repeat">ng-repeat:</label>
+    <select id="repeat" ng-model="picked.fromRepeat">
+      <option value="">Select</option>
+      <option ng-repeat="student in students" value="{{ student.name }}">{{ student.name }}</option>
+    </select>
+    Selected value: <code id="fromRepeat">{{ picked.fromRepeat | json: 0 }}</code>
+  </p>
+  <p>Difference: ng-options gives the whole object. ng-repeat gives only the text in the value attribute, and creates a new scope for each option.</p>
+
+  <script>
+    angular.module("jsonApp", []).controller("JsonController", function ($scope, $http) {
+      $scope.sortColumn = "name";
+      $scope.descending = false;
+      $scope.picked = {};
+
+      $http.get("data/students.json").then(
+        function (response) { $scope.students = response.data; },
+        function () { $scope.error = "The JSON file could not be read. Open this page through the local server."; }
+      );
+
+      $scope.sortBy = function (column) {
+        $scope.descending = $scope.sortColumn === column ? !$scope.descending : false;
+        $scope.sortColumn = column;
+      };
+    });
+  </script>
+</body>
+</html>

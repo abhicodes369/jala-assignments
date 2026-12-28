@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AngularJS Basics</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <script src="lib/angular.min.js"></script>
+  <script src="1-basics.js"></script>
+</head>
+<body ng-app="basicsApp">
+  <h1>AngularJS Basics</h1>
+
+  <h2>Task 1: expressions</h2>
+  <p>5 + 10 = {{ 5 + 10 }}</p>
+  <p>{{ "Hello" + " " + "AngularJS" }}</p>
+  <label for="color">Type a colour, such as yellow or #cfe8f3:</label>
+  <input type="text" id="color" ng-model="color" ng-style="{ 'background-color': color }">
+
+  <h2>Task 2: module, controller and directive</h2>
+  <p>All three are in the external file 1-basics.js.</p>
+  <div ng-controller="CourseController">
+    <p>Course: <b id="course">{{ course }}</b></p>
+    <welcome-message name="Asha"></welcome-message>
+  </div>
+
+  <h2>Task 3: ng-model, ng-init, ng-repeat and ng-include</h2>
+  <div ng-init="name = 'Ravi'; fruits = ['Mango', 'Apple', 'Orange']">
+    <label for="name">Name:</label>
+    <input type="text" id="name" ng-model="name">
+    <p id="greeting">Hello, {{ name }}</p>
+    <ul>
+      <li ng-repeat="fruit in fruits">{{ fruit }}</li>
+    </ul>
+    <div ng-include="'views/footer.html'"></div>
+  </div>
+
+  <h2>Task 4: $scope and $rootScope</h2>
+  <p>A scope is the object that connects the controller to the page.</p>
+  <div class="output" id="scopeOne" ng-controller="FirstController">First controller: city = {{ city }}, country = {{ country }}</div>
+  <div class="output" id="scopeTwo" ng-controller="SecondController">Second controller: city = {{ city || "not available" }}, country = {{ country }}</div>
+</body>
+</html>

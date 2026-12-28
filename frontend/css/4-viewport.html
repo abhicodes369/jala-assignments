@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viewport and Responsive Design</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <!-- Task 5: the viewport meta tag above sets the page to the width of the device -->
+  <style>
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }        /* phone: 1 column */
+    .grid div { background: #cfe8f3; padding: 20px; text-align: center; }
+    .size::after { content: "Phone: less than 600px"; }
+
+    @media (min-width: 600px) {                                            /* tablet: 2 columns */
+      .grid { grid-template-columns: 1fr 1fr; }
+      .size::after { content: "Tablet: 600px to 899px"; }
+    }
+    @media (min-width: 900px) {                                            /* desktop: 4 columns */
+      .grid { grid-template-columns: repeat(4, 1fr); }
+      .size::after { content: "Desktop: 900px or more"; }
+    }
+    img, video { max-width: 100%; height: auto; display: block; }          /* never wider than the page */
+  </style>
+</head>
+<body>
+  <h1>Viewport and responsive design</h1>
+  <p>Change the width of the browser window. Screen size now: <b class="size"></b></p>
+
+  <h2>Grid</h2>
+  <div class="grid"><div>1</div><div>2</div><div>3</div><div>4</div></div>
+
+  <h2>Image</h2>
+  <img src="../assets/mountains.svg" alt="Snowy mountains" width="1200" height="700">
+
+  <h2>Video</h2>
+  <video src="../assets/sample.mp4" width="640" height="360" controls muted></video>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Border Styles</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <style>
+    .box { padding: 24px; margin: 24px 0; }
+    .solid  { border: 4px solid #1f4e79; }
+    .dashed { border: 4px dashed #b00020; }
+    .dotted { border: 6px dotted #2d7d46; }
+    .double { border: 8px double #8a4fbf; }
+
+    /* A different width, style and colour on each side */
+    .mixed {
+      border-top: 4px solid #1f4e79;
+      border-right: 8px dashed #b00020;
+      border-bottom: 10px double #2d7d46;
+      border-left: 12px dotted #d98200;
+    }
+  </style>
+</head>
+<body>
+  <h1>Border styles</h1>
+  <div class="box solid">Solid, 4px</div>
+  <div class="box dashed">Dashed, 4px</div>
+  <div class="box dotted">Dotted, 6px</div>
+  <div class="box double">Double, 8px</div>
+  <div class="box mixed">A different border on each side</div>
+</body>
+</html>

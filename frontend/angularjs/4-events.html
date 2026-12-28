@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AngularJS Events</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <script src="lib/angular.min.js"></script>
+  <style>
+    .pad { height: 160px; background: #cfe8f3; display: grid; place-items: center; }
+  </style>
+</head>
+<body ng-app="eventApp" ng-controller="EventController">
+  <h1>AngularJS Events</h1>
+
+  <h2>Task 2: DOM directives</h2>
+  <p>The DOM (Document Object Model) is the tree of objects that the browser makes from the HTML. These directives change it.</p>
+  <label><input type="checkbox" id="toggle" ng-model="checked"> Checked</label>
+  <p id="show" ng-show="checked">ng-show: seen when the box is checked</p>
+  <p id="hide" ng-hide="checked">ng-hide: seen when the box is not checked</p>
+  <button type="button" id="disabled" ng-disabled="checked">ng-disabled: disabled when the box is checked</button>
+
+  <h2>Task 3: events</h2>
+  <button type="button" id="click" ng-click="onClick($event)">ng-click</button>
+  <div class="output" id="clickInfo">Clicks: {{ clicks }}{{ clickInfo }}</div>
+
+  <div class="pad" id="pad" ng-mousemove="onMove($event)" ng-mouseleave="onLeave()">Move the mouse here</div>
+  <div class="output" id="moveInfo">{{ position }}</div>
+
+  <label for="key">ng-keyup:</label>
+  <input type="text" id="key" ng-keyup="onKey($event)">
+  <div class="output" id="keyInfo">{{ keyInfo }}</div>
+
+  <script>
+    angular.module("eventApp", []).controller("EventController", function ($scope) {
+      $scope.checked = false;
+      $scope.clicks = 0;
+      $scope.position = "Mouse is outside the box";
+
+      // $event is the browser event object
+      $scope.onClick = function ($event) {
+        $scope.clicks++;
+        $scope.clickInfo = ", event type: " + $event.type + ", element: " + $event.target.tagName;
+      };
+      $scope.onMove = function ($event) {
+        $scope.position = "x = " + $event.clientX + ", y = " + $event.clientY;
+      };
+      $scope.onLeave = function () {
+        $scope.position = "Mouse is outside the box";
+      };
+      $scope.onKey = function ($event) {
+        $scope.keyInfo = "Last key: " + $event.key;
+      };
+    });
+  </script>
+</body>
+</html>

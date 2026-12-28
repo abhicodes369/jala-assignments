@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Events</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <h1>JavaScript Events</h1>
+
+  <h2>Task 1: event listener</h2>
+  <button type="button" id="now">Show date and time</button>
+  <div class="output" id="dateTime"></div>
+
+  <h2>Task 2: validation</h2>
+  <form id="form" novalidate>
+    <label for="username">Name:</label>
+    <input type="text" id="username" aria-describedby="message">
+    <button type="submit">Submit</button>
+  </form>
+  <p id="message" role="status"></p>
+
+  <h2>Task 3: console.log() for debugging</h2>
+  <p>Press F12, open the Console tab and click the button.</p>
+  <button type="button" id="debug">Calculate total</button>
+  <div class="output" id="total"></div>
+
+  <h2>Task 4: cookies</h2>
+  <p>Chrome does not save cookies for pages opened as files. Open this page through the local server (see README).</p>
+  <label for="cookieName">User name:</label>
+  <input type="text" id="cookieName">
+  <button type="button" id="save">Set cookie</button>
+  <button type="button" id="check">Check cookie</button>
+  <button type="button" id="remove">Delete cookie</button>
+  <div class="output" id="cookie"></div>
+
+  <h2>Task 5: JSON object</h2>
+  <div class="output" id="json"></div>
+
+  <script>
+    function get(id) {
+      return document.getElementById(id);
+    }
+
+    // Task 1
+    get("now").addEventListener("click", function () {
+      get("dateTime").textContent = new Date().toLocaleString();
+    });
+
+    // Task 2
+    get("form").addEventListener("submit", function (event) {
+      event.preventDefault();   // stay on this page
+      const name = get("username").value.trim();
+      if (name === "") {
+        get("message").textContent = "Name cannot be empty.";
+        get("message").className = "error";
+        get("username").focus();
+      } else {
+        get("message").textContent = "Form submitted. Welcome, " + name + ".";
+        get("message").className = "";
+      }
+    });
+
+    // Task 3: print the values at each step to find where a result goes wrong
+    get("debug").addEventListener("click", function () {
+      const prices = [100, 250, 50];
+      let total = 0;
+      for (const price of prices) {
+        total += price;
+        console.log("price:", price, "total so far:", total);
+      }
+      console.log("final total:", total);
+      get("total").textContent = "Total: " + total;
+    });
+
+    // Task 4
+    function setCookie(name, value, days) {
+      const maxAge = days * 24 * 60 * 60;   // in seconds
+      document.cookie = name + "=" + encodeURIComponent(value) + "; max-age=" + maxAge + "; path=/; SameSite=Lax";
+    }
+
+    function getCookie(name) {
+      for (const cookie of document.cookie.split("; ")) {
+        if (cookie.startsWith(name + "=")) {
+          return decodeURIComponent(cookie.substring(name.length + 1));
+        }
+      }
+      return "";
+    }
+
+    function checkCookie() {
+      const user = getCookie("username");
+      get("cookie").textContent = user ? "Welcome again, " + user : "Cookie is not set";
+    }
+
+    get("save").addEventListener("click", function () {
+      const name = get("cookieName").value.trim();
+      if (name === "") {
+        get("cookie").textContent = "Enter a user name first";
+        return;
+      }
+      setCookie("username", name, 7);
+      checkCookie();
+    });
+    get("check").addEventListener("click", checkCookie);
+    get("remove").addEventListener("click", function () {
+      setCookie("username", "", 0);
+      checkCookie();
+    });
+    checkCookie();
+
+    // Task 5: JSON text is converted to an object and read with dot notation
+    const text = '{"name": "Asha", "age": 22, "address": {"city": "Hyderabad", "pin": "500081"}}';
+    const student = JSON.parse(text);
+    get("json").textContent =
+      "Name: " + student.name + "\nAge: " + student.age + "\nCity: " + student.address.city;
+  </script>
+</body>
+</html>

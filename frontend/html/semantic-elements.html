@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML5 Semantic Elements</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <style>
+    header, footer { background: #1f4e79; color: #fff; padding: 12px 16px; }
+    header h1 { color: #fff; margin: 0; }
+    header p { margin: 0; }
+    nav { background: #e6edf4; padding: 8px 16px; }
+    nav a { margin-right: 16px; }
+    .layout { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+    aside { background: #f3f6f9; padding: 12px; align-self: start; margin-top: 36px; }
+    figure { margin: 16px 0; }
+    figure img { width: 100%; }
+    figcaption { font-size: 0.9em; color: #555; }
+    @media (max-width: 600px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <hgroup>
+      <h1>Travel Diary</h1>
+      <p>Short notes from my trips</p>
+    </hgroup>
+  </header>
+
+  <nav>
+    <a href="#hills">Hills</a>
+    <a href="#sea">Sea</a>
+  </nav>
+
+  <div class="layout">
+    <section>
+      <article id="hills">
+        <h2>A day in the hills</h2>
+        <p>Written on <time datetime="2026-12-20">20 December 2026</time></p>
+        <p>The best time to start the walk is <mark>before sunrise</mark>.</p>
+        <figure>
+          <img src="../assets/mountains.svg" alt="Snowy mountains behind green hills">
+          <figcaption>Figure 1: View of the mountains</figcaption>
+        </figure>
+      </article>
+      <article id="sea">
+        <h2>An evening by the sea</h2>
+        <p>The boat ride starts at <time datetime="17:30">5:30 PM</time>.</p>
+        <figure>
+          <img src="../assets/sea.svg" alt="Sailing boat on the sea at sunset">
+          <figcaption>Figure 2: Boat at sunset</figcaption>
+        </figure>
+      </article>
+    </section>
+    <aside>
+      <b>Travel tip</b>
+      <p>Carry water and a light jacket.</p>
+    </aside>
+  </div>
+
+  <footer>Travel Diary, 2026</footer>
+</body>
+</html>
